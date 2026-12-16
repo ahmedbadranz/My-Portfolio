@@ -2,4 +2,4 @@
 export const MAINTENANCE_MODE = false;
 
 // إظهار قسم الإحصائيات (الخبرة، العملاء، المشاريع المكتملة): خليه true لإظهاره و false لإخفائه مؤقتاً
-export const SHOW_STATS = true;
+export const SHOW_STATS = false;
