@@ -118,7 +118,7 @@ export default function App() {
             className="flex items-center gap-3 group"
             id="nav-logo"
           >
-            <div className="w-10 h-10 bg-[#EAE7E1] rounded-full overflow-hidden border border-[#EAE7E1] transition-transform duration-300 group-hover:scale-105 shadow-xs grayscale contrast-110 flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#EAE7E1] rounded-full overflow-hidden border-2 border-[#8B8B7A]/60 ring-1 ring-black/10 transition-transform duration-300 group-hover:scale-105 shadow-sm grayscale contrast-110 flex items-center justify-center">
               <img
                 src={designerInfo.avatarUrl}
                 alt={`${designerInfo.name} - Ahmed Badran`}
@@ -252,7 +252,7 @@ export default function App() {
                   </div>
 
                   {/* صورة الأفاتار الشخصية الفاخرة المحدثة بفلتر تباين فني مذهل (Grayscale/Warm Editorial Style) */}
-                  <div className="w-24 h-24 rounded-2xl bg-[#EAE7E1] overflow-hidden grayscale contrast-125 border border-[#EAE7E1] shadow-xs relative">
+                  <div className="w-24 h-24 rounded-2xl bg-[#EAE7E1] overflow-hidden grayscale contrast-125 border-2 border-[#8B8B7A]/70 outline outline-1 outline-offset-[3px] outline-[#8B8B7A]/35 ring-1 ring-black/10 shadow-md relative">
                     <img
                       src={designerInfo.avatarUrl}
                       alt={`${designerInfo.name} - Ahmed Badran`}

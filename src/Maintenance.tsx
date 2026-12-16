@@ -28,7 +28,7 @@ export default function Maintenance() {
         <img
           src={designerInfo.avatarUrl}
           alt={designerInfo.name}
-          className="w-28 h-28 rounded-[28px] object-cover border border-[#F2EEE9] shadow-sm"
+          className="w-28 h-28 rounded-[28px] object-cover border-2 border-[#8B8B7A]/60 outline outline-1 outline-offset-[3px] outline-[#8B8B7A]/25 ring-1 ring-black/10 shadow-md"
         />
 
         <h1 className="text-3xl font-extrabold leading-tight">{designerInfo.name}</h1>
