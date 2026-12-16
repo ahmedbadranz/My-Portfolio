@@ -124,7 +124,7 @@ export const projectsData: Project[] = [
 ];
 
 export const contactInfo = {
-  username: "badranuxui",
+  username: "ahmedbadranz",
   whatsapp: {
     number: "+201014411936",
     link: "https://wa.me/201014411936",

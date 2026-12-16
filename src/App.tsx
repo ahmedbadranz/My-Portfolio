@@ -422,7 +422,7 @@ export default function App() {
                 <span className="text-[10px] font-bold text-[#8B8B7A] uppercase tracking-widest block">مشاريع مختارة</span>
                 <h2 className="text-xl font-black text-[#2D2D2D]">آخر الأعمال ودراسات الحالة</h2>
               </div>
-              <a href="https://www.behance.net/badranuxui" target="_blank" rel="noreferrer" className="text-xs border-b border-[#2D2D2D] pb-0.5 font-bold hover:text-[#8B8B7A] hover:border-[#8B8B7A] transition-colors">
+              <a href="https://www.behance.net/ahmedbadranz" target="_blank" rel="noreferrer" className="text-xs border-b border-[#2D2D2D] pb-0.5 font-bold hover:text-[#8B8B7A] hover:border-[#8B8B7A] transition-colors">
                 مشاهدة الجميع على Behance
               </a>
             </div>
@@ -603,7 +603,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-                  href="https://linkedin.com/in/badranuxui"
+                  href="https://linkedin.com/in/ahmedbadranz"
                   target="_blank"
                   rel="noreferrer"
                   className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-sky-600 hover:shadow-sm hover:-translate-y-0.5 active:border-sky-600 active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right"
@@ -629,7 +629,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
-                  href="https://www.behance.net/badranuxui"
+                  href="https://www.behance.net/ahmedbadranz"
                   target="_blank"
                   rel="noreferrer"
                   className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-blue-600 hover:shadow-sm hover:-translate-y-0.5 active:border-blue-600 active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right"
@@ -644,7 +644,7 @@ export default function App() {
                     <div>
                       <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">معرض أعمال بيهانس</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
-                        @badranuxui
+                        @ahmedbadranz
                       </span>
                     </div>
                   </div>
@@ -657,7 +657,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
-                  href="https://x.com/badranuxui"
+                  href="https://x.com/ahmedbadranz"
                   target="_blank"
                   rel="noreferrer"
                   className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-[#1C1C17] hover:shadow-sm hover:-translate-y-0.5 active:border-[#1C1C17] active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right"
@@ -672,7 +672,7 @@ export default function App() {
                     <div>
                       <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">منصة إكس / Twitter</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
-                        @badranuxui
+                        @ahmedbadranz
                       </span>
                     </div>
                   </div>
@@ -685,7 +685,7 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.5, delay: 0.32, ease: "easeOut" }}
-                  href="https://instagram.com/badranuxui"
+                  href="https://instagram.com/ahmedbadranz"
                   target="_blank"
                   rel="noreferrer"
                   className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-pink-500 hover:shadow-sm hover:-translate-y-0.5 active:border-pink-500 active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right sm:col-span-2"
@@ -698,7 +698,7 @@ export default function App() {
                     <div>
                       <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">منصة إنستجرام</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
-                        @badranuxui
+                        @ahmedbadranz
                       </span>
                     </div>
                   </div>
