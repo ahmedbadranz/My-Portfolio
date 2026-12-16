@@ -1,20 +1,81 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# معرض أعمال أحمد بدران — Ahmed Badran Portfolio
 
-# Run and deploy your AI Studio app
+الموقع الشخصي ومعرض أعمال **أحمد بدران**، مصمم واجهات وتجربة المستخدم (UX/UI).
+يعرض الموقع نبذة تعريفية، منهجية العمل، دراسات حالة لثلاثة مشاريع مختارة، ووسائل التواصل المباشرة.
 
-This contains everything you need to run your app locally.
+🔗 **الموقع الحي:** [ahmedbadran.site](https://ahmedbadran.site/)
 
-View your app in AI Studio: https://ai.studio/apps/83575dde-4538-44eb-9066-e6fb930c8638
+---
 
-## Run Locally
+## المحتوى
 
-**Prerequisites:**  Node.js
+- **نبذة عني:** تعريف مختصر ومجالات التركيز والاهتمام.
+- **الإحصائيات:** سنوات الخبرة، العملاء، والمشاريع المكتملة (يمكن إظهارها/إخفاؤها من `src/config.ts`).
+- **منهجية العمل:** أربع خطوات للتصميم من البحث حتى النماذج التفاعلية.
+- **المشاريع:** ثلاثة مشاريع (ملعبي، ثروة، سكني) مع مودال تفاصيل لكل مشروع يحتوي معرض صور، التحديات، والحلول.
+- **التواصل:** البريد الإلكتروني (نسخ بنقرة واحدة)، واتساب، LinkedIn، Behance، X، GitHub، وإنستجرام.
 
+## التقنيات
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite 6](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Motion](https://motion.dev/) للأنيميشن
+- [Lucide React](https://lucide.dev/) للأيقونات
+- خط **ثمانية** (Thmanyah Serif Text) مستضاف محلياً داخل `src/assets/fonts`
+
+## التشغيل المحلي
+
+**المتطلبات:** Node.js 18+
+
+```bash
+npm install
+npm run dev      # تشغيل محلي على http://localhost:3000
+npm run build    # بناء نسخة الإنتاج في dist/
+npm run preview  # معاينة نسخة الإنتاج
+npm run lint     # فحص TypeScript
+```
+
+## النشر
+
+الموقع يُنشر على **GitHub Pages** من الفرع `gh-pages` مع الدومين المخصص `ahmedbadran.site` (الملف `public/CNAME`).
+
+```bash
+npm run deploy   # يبني المشروع ويرفعه على فرع gh-pages
+```
+
+بعد أي تعديل محتوى، ارفع التغييرات أولاً على `main` ثم نفّذ `npm run deploy`.
+
+## هيكل المشروع
+
+```
+public/                  ملفات ثابتة (CNAME، robots، sitemap، favicons، og-image، 404)
+src/
+  App.tsx                الصفحة الرئيسية وكل الأقسام والمودال
+  Maintenance.tsx        صفحة الصيانة (تُفعّل من config.ts)
+  data.ts                كل المحتوى: البيانات الشخصية، المشاريع، التواصل
+  config.ts              مفاتيح التحكم (وضع الصيانة، إظهار الإحصائيات)
+  types.ts               تعريفات الأنواع
+  index.css              إعدادات Tailwind والخطوط
+  assets/
+    fonts/               خطوط ثمانية (woff2)
+    images/              صور المشاريع وصورة البروفايل
+index.html               وسوم SEO وOpen Graph وSchema.org
+```
+
+## التعديل على المحتوى
+
+كل النصوص والروابط والصور موجودة في `src/data.ts`:
+
+- `designerInfo` — الاسم، المسمى، النبذة، رابط السيرة الذاتية، الصورة.
+- `statsData` — أرقام الإحصائيات.
+- `methodologySteps` — خطوات منهجية العمل.
+- `projectsData` — المشاريع (العنوان، الوصف، التحدي، الحل، الصور، الروابط، الوسوم).
+- `contactInfo` — اسم المستخدم، واتساب، البريد الإلكتروني.
+
+## التواصل
+
+- **البريد:** ahmedalibadran6@gmail.com
+- **GitHub:** [@ahmedbadranz](https://github.com/ahmedbadranz)
+- **Behance:** [@ahmedbadranz](https://www.behance.net/ahmedbadranz)
+- **LinkedIn:** [@ahmedbadranz](https://www.linkedin.com/in/ahmedbadranz)

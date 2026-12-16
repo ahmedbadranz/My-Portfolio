@@ -1,26 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Search,
   Layers,
   Palette,
   Cpu,
-  ExternalLink,
   FileText,
   Mail,
   User,
-  Briefcase,
   Clock,
   ArrowLeft,
   X,
   Menu,
-  CheckCircle2,
-  Phone,
-  Compass,
   Sparkles,
   ExternalLink as LinkIcon,
   Linkedin,
   Instagram,
-  Twitter
+  Github
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -53,6 +48,9 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
 
   // مراقبة التمرير لتغيير نمط شريط التنقل
   useEffect(() => {
@@ -76,6 +74,41 @@ export default function App() {
     }
     return () => {
       document.body.style.overflow = "unset";
+    };
+  }, [selectedProject]);
+
+  // إغلاق المودال بزر Esc + حصر التركيز (Focus Trap) داخله وإرجاعه بعد الإغلاق
+  useEffect(() => {
+    if (!selectedProject) return;
+    lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 50);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+        return;
+      }
+      if (event.key !== "Tab" || !modalRef.current) return;
+      const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", handleKeyDown);
+      lastFocusedElementRef.current?.focus();
     };
   }, [selectedProject]);
 
@@ -122,6 +155,8 @@ export default function App() {
               <img
                 src={designerInfo.avatarUrl}
                 alt={`${designerInfo.name} - Ahmed Badran`}
+                width={40}
+                height={40}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -135,11 +170,11 @@ export default function App() {
 
           {/* أزرار التنقل السريع للأجهزة المكتبية (Desktop Links) */}
           <nav className="hidden md:flex items-center gap-10 text-sm font-medium" id="desktop-nav">
-            <a href="#home" className="relative text-[#8B8B7A] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">الرئيسية<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
-            <a href="#about" className="relative text-[#8B8B7A] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">نبذة عني<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
-            <a href="#methodology" className="relative text-[#8B8B7A] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">منهجية العمل<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
-            <a href="#portfolio" className="relative text-[#8B8B7A] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">مشاريعي<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
-            <a href="#contact" className="relative text-[#8B8B7A] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">تواصل معي<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
+            <a href="#home" className="relative text-[#6B6B5E] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">الرئيسية<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
+            <a href="#about" className="relative text-[#6B6B5E] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">نبذة عني<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
+            <a href="#methodology" className="relative text-[#6B6B5E] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">منهجية العمل<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
+            <a href="#portfolio" className="relative text-[#6B6B5E] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">مشاريعي<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
+            <a href="#contact" className="relative text-[#6B6B5E] hover:text-[#2D2D2D] transition-colors duration-200 group/nav">تواصل معي<span className="absolute -bottom-1 right-0 left-0 h-px bg-[#2D2D2D] scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300 origin-right"></span></a>
           </nav>
 
           {/* التسمية الفنية الجانبية والأجهزة المكتبية */}
@@ -161,7 +196,7 @@ export default function App() {
           {/* زر القائمة للهواتف (Mobile Menu Toggle) */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-[#2D2D2D] hover:text-[#8B8B7A] transition-colors duration-200 focus:outline-hidden"
+            className="md:hidden p-2 text-[#2D2D2D] hover:text-[#6B6B5E] transition-colors duration-200 focus:outline-hidden"
             aria-label="قائمة التنقل"
             id="mobile-menu-toggle"
           >
@@ -246,7 +281,7 @@ export default function App() {
                 
                 <div className="flex flex-col gap-5">
                   {/* شارة توفر العمل الفنية */}
-                  <div className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 bg-[#F5F2EE] rounded-full text-[9px] font-bold text-[#8B8B7A]">
+                  <div className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 bg-[#F5F2EE] rounded-full text-xs font-bold text-[#6B6B5E]">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span>متاح للعمل</span>
                   </div>
@@ -256,6 +291,8 @@ export default function App() {
                     <img
                       src={designerInfo.avatarUrl}
                       alt={`${designerInfo.name} - Ahmed Badran`}
+                      width={96}
+                      height={96}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                     />
@@ -263,11 +300,11 @@ export default function App() {
 
                   {/* الاسم والمجال المهني */}
                   <div className="space-y-1">
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8B8B7A] block">أهلاً بك</span>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#6B6B5E] block">أهلاً بك</span>
                     <h1 className="text-2xl font-extrabold text-[#2D2D2D] leading-none">
                       {designerInfo.name}
                     </h1>
-                    <h2 className="text-sm font-semibold text-[#8B8B7A] uppercase tracking-wider font-mono">
+                    <h2 className="text-sm font-semibold text-[#6B6B5E] uppercase tracking-wider font-mono">
                       {designerInfo.title}
                     </h2>
                   </div>
@@ -311,8 +348,8 @@ export default function App() {
               <div id="about" className="bg-white p-8 rounded-[32px] border border-[#F2EEE9] shadow-sm flex flex-col justify-between h-full text-right">
                 <div>
                   <div className="flex justify-between items-center border-b border-[#F2EEE9] pb-4 mb-6">
-                    <h2 className="text-xs font-bold uppercase tracking-widest text-[#8B8B7A]">نبذة تعريفيّة</h2>
-                    <Sparkles size={16} className="text-[#8B8B7A]" />
+                    <h2 className="text-xs font-bold uppercase tracking-widest text-[#6B6B5E]">نبذة تعريفيّة</h2>
+                    <Sparkles size={16} className="text-[#6B6B5E]" />
                   </div>
 
                   <div className="space-y-4">
@@ -335,7 +372,7 @@ export default function App() {
                     {skillsList.map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-3.5 py-1.5 bg-[#FAF9F6] border border-[#F2EEE9] text-[10px] font-bold text-[#6B6B5E] rounded-lg transition-all duration-200 hover:border-[#8B8B7A] hover:bg-[#F5F2EE] hover:text-[#2D2D2D] hover:-translate-y-0.5 active:border-[#8B8B7A] active:bg-[#F5F2EE] active:text-[#2D2D2D] active:scale-95 cursor-default"
+                        className="px-3.5 py-1.5 bg-[#FAF9F6] border border-[#F2EEE9] text-xs font-bold text-[#6B6B5E] rounded-lg transition-all duration-200 hover:border-[#8B8B7A] hover:bg-[#F5F2EE] hover:text-[#2D2D2D] hover:-translate-y-0.5 active:border-[#8B8B7A] active:bg-[#F5F2EE] active:text-[#2D2D2D] active:scale-95 cursor-default"
                       >
                         {skill}
                       </span>
@@ -360,8 +397,8 @@ export default function App() {
                   className="bg-white py-5 px-6 rounded-[24px] text-center border border-[#F2EEE9] shadow-sm transition-all duration-300 hover:border-[#8B8B7A] hover:scale-[1.02] active:border-[#8B8B7A] active:scale-[1.02] flex flex-col justify-center items-center gap-1"
                 >
                   <div className="text-3xl font-black text-[#2D2D2D] tracking-tight">{toArabicDigits(stat.value)}</div>
-                  <div className="text-[11px] uppercase tracking-wider font-bold text-[#8B8B7A]">{stat.label}</div>
-                  <div className="text-[11px] text-[#8B8B7A]/80 leading-relaxed font-light max-w-[220px]">{stat.sub}</div>
+                  <div className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E]">{stat.label}</div>
+                  <div className="text-xs text-[#6B6B5E] leading-relaxed font-light max-w-[220px]">{stat.sub}</div>
                 </motion.div>
               ))}
             </div>
@@ -375,8 +412,8 @@ export default function App() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             id="methodology" className="bg-white p-8 md:p-12 rounded-[32px] border border-[#F2EEE9] shadow-sm flex flex-col gap-8 text-right">
             <div className="flex justify-between items-center border-b border-[#F2EEE9] pb-4">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-[#8B8B7A]">منهجية التصميم والعمل</h2>
-              <span className="text-[10px] font-mono text-[#8B8B7A]/60">خطوات التصميم</span>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#6B6B5E]">منهجية التصميم والعمل</h2>
+              <span className="text-xs font-mono text-[#6B6B5E]">خطوات التصميم</span>
             </div>
 
             {/* شبكة الخطوات برسم رقمي وخطوط رقيقة */}
@@ -392,10 +429,10 @@ export default function App() {
                     transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
                     className="flex flex-col gap-4 group p-4 -m-4 rounded-2xl transition-all duration-300 hover:bg-[#FAF9F6] hover:-translate-y-1 active:bg-[#FAF9F6] active:-translate-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-3xl font-black italic text-[#8B8B7A] opacity-20 group-hover:opacity-60 transition-opacity font-mono">
+                      <span className="text-3xl font-black italic text-[#6B6B5E] opacity-20 group-hover:opacity-60 transition-opacity font-mono">
                         {toArabicDigits(step.number)}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-[#F5F2EE] text-[#8B8B7A] flex items-center justify-center group-hover:bg-[#2D2D2D] group-hover:text-white transition-all duration-300">
+                      <div className="w-10 h-10 rounded-xl bg-[#F5F2EE] text-[#6B6B5E] flex items-center justify-center group-hover:bg-[#2D2D2D] group-hover:text-white transition-all duration-300">
                         <IconComponent size={18} />
                       </div>
                     </div>
@@ -419,10 +456,10 @@ export default function App() {
             
             <div className="flex justify-between items-end border-b border-[#F2EEE9] pb-4">
               <div>
-                <span className="text-[10px] font-bold text-[#8B8B7A] uppercase tracking-widest block">مشاريع مختارة</span>
+                <span className="text-xs font-bold text-[#6B6B5E] uppercase tracking-widest block">مشاريع مختارة</span>
                 <h2 className="text-xl font-black text-[#2D2D2D]">آخر الأعمال ودراسات الحالة</h2>
               </div>
-              <a href="https://www.behance.net/ahmedbadranz" target="_blank" rel="noreferrer" className="text-xs border-b border-[#2D2D2D] pb-0.5 font-bold hover:text-[#8B8B7A] hover:border-[#8B8B7A] transition-colors">
+              <a href="https://www.behance.net/ahmedbadranz" target="_blank" rel="noreferrer" className="text-xs border-b border-[#2D2D2D] pb-0.5 font-bold hover:text-[#6B6B5E] hover:border-[#8B8B7A] transition-colors">
                 مشاهدة الجميع على Behance
               </a>
             </div>
@@ -448,6 +485,8 @@ export default function App() {
                     <img
                       src={project.thumbnailUrl}
                       alt={project.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-active:scale-110"
                       referrerPolicy="no-referrer"
                     />
@@ -460,17 +499,17 @@ export default function App() {
                       {/* علامات التصنيف */}
                       <div className="flex flex-wrap gap-1.5 mb-3">
                         {project.tags.slice(0, 2).map((tag, tIdx) => (
-                          <span key={tIdx} className="text-[9px] font-mono font-bold uppercase text-[#8B8B7A] bg-[#F5F2EE] px-2 py-1 rounded">
+                          <span key={tIdx} className="text-xs font-mono font-bold uppercase text-[#6B6B5E] bg-[#F5F2EE] px-2 py-1 rounded">
                             {tag}
                           </span>
                         ))}
                       </div>
 
                       {/* العناوين */}
-                      <h3 className="text-xl font-bold text-[#2D2D2D] mb-1 group-hover:text-[#8B8B7A] group-active:text-[#8B8B7A] transition-colors">
+                      <h3 className="text-xl font-bold text-[#2D2D2D] mb-1 group-hover:text-[#6B6B5E] group-active:text-[#6B6B5E] transition-colors">
                         {project.title}
                       </h3>
-                      <h4 className="text-xs font-semibold text-[#8B8B7A] mb-3 leading-snug">
+                      <h4 className="text-xs font-semibold text-[#6B6B5E] mb-3 leading-snug">
                         {project.subtitle}
                       </h4>
                       <p className="text-xs text-[#6B6B5E] leading-relaxed font-light">
@@ -480,7 +519,7 @@ export default function App() {
 
                     {/* التذييل التفاعلي للبطاقة */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#F2EEE9]">
-                      <div className="flex items-center gap-3 text-[10px] text-[#8B8B7A] flex-wrap">
+                      <div className="flex items-center gap-3 text-xs text-[#6B6B5E] flex-wrap">
                         <span className="flex items-center gap-1 font-mono">
                           <Clock size={12} className="shrink-0" />
                           <span>{toArabicDigits(project.duration)}</span>
@@ -492,7 +531,11 @@ export default function App() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <button className="w-full sm:w-auto text-[11px] font-bold px-4 py-2 bg-white border border-[#EAE7E1] rounded-lg group-hover:bg-[#2D2D2D] group-hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        <button
+                          type="button"
+                          aria-label={`تصفح تفاصيل تصميم ${project.title}`}
+                          className="w-full sm:w-auto text-xs font-bold px-4 py-2 bg-white border border-[#EAE7E1] rounded-lg group-hover:bg-[#2D2D2D] group-hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D2D2D] transition-all cursor-pointer whitespace-nowrap"
+                        >
                           تصفح تفاصيل التصميم
                         </button>
                       </div>
@@ -514,7 +557,7 @@ export default function App() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             id="contact" className="space-y-8">
             <div className="text-right pb-1">
-              <span className="text-[10px] font-bold text-[#8B8B7A] uppercase tracking-widest block">دعنا نعمل معاً</span>
+              <span className="text-xs font-bold text-[#6B6B5E] uppercase tracking-widest block">دعنا نعمل معاً</span>
               <h2 className="text-2xl font-black text-[#2D2D2D]">تواصل معي مباشرة</h2>
             </div>
 
@@ -533,7 +576,7 @@ export default function App() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-[#2D2D2D]">البريد الإلكتروني المباشر</h3>
-                    <p className="text-xs text-[#8B8B7A] leading-relaxed mt-1">
+                    <p className="text-xs text-[#6B6B5E] leading-relaxed mt-1">
                       أستقبل جميع عروض العمل والمشاريع الإبداعية عبر الإيميل، وسأرد عليك في غضون ٢٤ ساعة.
                     </p>
                   </div>
@@ -546,7 +589,7 @@ export default function App() {
                   
                   <button
                     onClick={handleCopyEmail}
-                    className="text-[10px] font-bold bg-[#2D2D2D] text-white px-3 py-1.5 rounded-lg cursor-pointer hover:bg-[#8B8B7A] transition-all relative w-full sm:w-auto whitespace-nowrap shrink-0"
+                    className="text-xs font-bold bg-[#2D2D2D] text-white px-3 py-1.5 rounded-lg cursor-pointer hover:bg-[#8B8B7A] transition-all relative w-full sm:w-auto whitespace-nowrap shrink-0"
                   >
                     {copiedEmail ? "تم النسخ!" : "نسخ الإيميل"}
                   </button>
@@ -557,7 +600,7 @@ export default function App() {
                         initial={{ opacity: 0, scale: 0.8, y: 10 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.8, y: 10 }}
-                        className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#2D2D2D] text-white text-[9px] font-medium px-2 py-1 rounded shadow-xs whitespace-nowrap"
+                        className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#2D2D2D] text-white text-xs font-medium px-2 py-1 rounded shadow-xs whitespace-nowrap"
                       >
                         تم نسخ البريد!
                       </motion.span>
@@ -588,13 +631,13 @@ export default function App() {
                       </svg>
                     </div>
                     <div>
-                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">واتساب مباشرة</span>
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E] block">واتساب مباشرة</span>
                       <span className="text-xs font-bold text-[#2D2D2D] tracking-tighter block font-mono mt-0.5" dir="ltr">
                         {toArabicDigits(contactInfo.whatsapp.number)}
                       </span>
                     </div>
                   </div>
-                  <ArrowLeft size={14} className="text-[#8B8B7A] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                  <ArrowLeft size={14} className="text-[#6B6B5E] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
                 </motion.a>
 
                 {/* LinkedIn */}
@@ -614,13 +657,13 @@ export default function App() {
                       <Linkedin size={20} />
                     </div>
                     <div>
-                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">لينكد إن</span>
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E] block">لينكد إن</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5">
                         أحمد بدران
                       </span>
                     </div>
                   </div>
-                  <ArrowLeft size={14} className="text-[#8B8B7A] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                  <ArrowLeft size={14} className="text-[#6B6B5E] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
                 </motion.a>
 
                 {/* Behance */}
@@ -642,13 +685,13 @@ export default function App() {
                       </svg>
                     </div>
                     <div>
-                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">معرض أعمال بيهانس</span>
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E] block">معرض أعمال بيهانس</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
                         @ahmedbadranz
                       </span>
                     </div>
                   </div>
-                  <ArrowLeft size={14} className="text-[#8B8B7A] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                  <ArrowLeft size={14} className="text-[#6B6B5E] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
                 </motion.a>
 
                 {/* Twitter / X */}
@@ -670,13 +713,39 @@ export default function App() {
                       </svg>
                     </div>
                     <div>
-                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">منصة إكس / Twitter</span>
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E] block">منصة إكس / Twitter</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
                         @ahmedbadranz
                       </span>
                     </div>
                   </div>
-                  <ArrowLeft size={14} className="text-[#8B8B7A] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                  <ArrowLeft size={14} className="text-[#6B6B5E] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                </motion.a>
+
+                {/* GitHub */}
+                <motion.a
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: 0.32, ease: "easeOut" }}
+                  href="https://github.com/ahmedbadranz"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-[#1C1C17] hover:shadow-sm hover:-translate-y-0.5 active:border-[#1C1C17] active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right"
+                  id="github-bento-link"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F5F2EE] text-neutral-900 flex items-center justify-center transition-all duration-300 group-hover:bg-[#1C1C17] group-hover:text-white group-active:bg-[#1C1C17] group-active:text-white">
+                      <Github size={20} />
+                    </div>
+                    <div>
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E] block">GitHub</span>
+                      <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
+                        @ahmedbadranz
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowLeft size={14} className="text-[#6B6B5E] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
                 </motion.a>
 
                 {/* Instagram */}
@@ -684,11 +753,11 @@ export default function App() {
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, delay: 0.32, ease: "easeOut" }}
+                  transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
                   href="https://instagram.com/ahmedbadranz"
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-pink-500 hover:shadow-sm hover:-translate-y-0.5 active:border-pink-500 active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right sm:col-span-2"
+                  className="bg-white p-6 rounded-[24px] border border-[#F2EEE9] flex items-center justify-between hover:border-pink-500 hover:shadow-sm hover:-translate-y-0.5 active:border-pink-500 active:shadow-sm active:scale-[0.98] transition-all duration-300 group text-right"
                   id="instagram-bento-link"
                 >
                   <div className="flex items-center gap-4">
@@ -696,13 +765,13 @@ export default function App() {
                       <Instagram size={20} />
                     </div>
                     <div>
-                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#8B8B7A] block">منصة إنستجرام</span>
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#6B6B5E] block">منصة إنستجرام</span>
                       <span className="text-xs font-bold text-[#2D2D2D] block mt-0.5" dir="ltr">
                         @ahmedbadranz
                       </span>
                     </div>
                   </div>
-                  <ArrowLeft size={14} className="text-[#8B8B7A] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                  <ArrowLeft size={14} className="text-[#6B6B5E] opacity-40 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
                 </motion.a>
 
               </div>
@@ -714,13 +783,13 @@ export default function App() {
 
       {/* تذييل الصفحة الفني البسيط والمدمج */}
       <footer className="mt-16 py-8 border-t border-[#EAE7E1] bg-[#FAF9F6]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8B8B7A]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B6B5E]">
           <div className="flex items-center gap-3">
             <span className="font-bold text-[#2D2D2D]">{designerInfo.name}</span>
             <span className="opacity-50">|</span>
             <span>تصميم واجهات وتجربة المستخدم</span>
           </div>
-          <div className="font-mono text-[10px] opacity-70">
+          <div className="font-mono text-xs opacity-70">
             ٢٠٢٦ © جميع الحقوق محفوظة
           </div>
         </div>
@@ -742,6 +811,10 @@ export default function App() {
             {/* محتوى المودال الأنيق */}
             <div className="flex min-h-screen items-center justify-center p-4 md:p-8">
               <motion.div
+                ref={modalRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -752,14 +825,16 @@ export default function App() {
                 {/* رأس المودال والأزرار السريعة */}
                 <div className="p-5 border-b border-[#F2EEE9] bg-[#FDFCFB] flex items-center justify-between sticky top-0 z-10">
                   <button
+                    ref={closeButtonRef}
+                    type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="p-2 rounded-full hover:bg-[#F5F2EE] text-[#8B8B7A] hover:text-[#2D2D2D] transition-colors cursor-pointer"
+                    className="p-2 rounded-full hover:bg-[#F5F2EE] text-[#6B6B5E] hover:text-[#2D2D2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D2D2D] transition-colors cursor-pointer"
                     aria-label="إغلاق التفاصيل"
                     id="close-modal-button"
                   >
                     <X size={20} />
                   </button>
-                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#8B8B7A]">
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6B5E]">
                     مسيرة تصميم ودراسة حالة
                   </h2>
                 </div>
@@ -773,16 +848,16 @@ export default function App() {
                       {selectedProject.tags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 bg-[#F5F2EE] border border-[#EAE7E1] text-[#8B8B7A] rounded-md text-[10px] font-bold"
+                          className="px-3 py-1 bg-[#F5F2EE] border border-[#EAE7E1] text-[#6B6B5E] rounded-md text-xs font-bold"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-black text-[#2D2D2D]">
+                    <h3 id="project-modal-title" className="text-2xl md:text-3xl font-black text-[#2D2D2D]">
                       {selectedProject.title}
                     </h3>
-                    <p className="text-sm text-[#8B8B7A] font-semibold">
+                    <p className="text-sm text-[#6B6B5E] font-semibold">
                       {selectedProject.subtitle}
                     </p>
                   </div>
@@ -790,7 +865,7 @@ export default function App() {
                   {/* بطاقة معلومات سريعة عن العمل والمدة */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[#F5F2EE] border border-[#EAE7E1] rounded-2xl">
                     <div className="flex items-start gap-3">
-                      <div className="p-2.5 bg-white rounded-xl text-[#8B8B7A] mt-0.5 shadow-xxs">
+                      <div className="p-2.5 bg-white rounded-xl text-[#6B6B5E] mt-0.5 shadow-xxs">
                         <User size={16} />
                       </div>
                       <div>
@@ -799,7 +874,7 @@ export default function App() {
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <div className="p-2.5 bg-white rounded-xl text-[#8B8B7A] mt-0.5 shadow-xxs">
+                      <div className="p-2.5 bg-white rounded-xl text-[#6B6B5E] mt-0.5 shadow-xxs">
                         <Clock size={16} />
                       </div>
                       <div>
@@ -811,13 +886,15 @@ export default function App() {
 
                   {/* معرض الصور التفاعلي الفاخر (Interactive Photo Gallery) */}
                   <div className="space-y-4" id="project-gallery">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#8B8B7A]">معرض واجهات وتدفقات التصميم</h4>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B6B5E]">معرض واجهات وتدفقات التصميم</h4>
                     
                     {/* الصورة النشطة المعروضة حالياً - تم ضبط الحجم والارتفاع ليكون مريحاً ومناسباً لجميع الشاشات دون قص */}
                     <div className="w-full max-h-[460px] h-[240px] sm:h-[340px] md:h-[420px] rounded-2xl overflow-hidden bg-[#FAF9F6] border border-[#EAE7E1] relative flex items-center justify-center p-2 sm:p-4 shadow-inner">
                       <img
                         src={selectedProject.galleryImages[activeGalleryIndex]}
                         alt={`شاشة ${activeGalleryIndex + 1} للمشروع`}
+                        loading="lazy"
+                        decoding="async"
                         className="max-w-full max-h-full object-contain transition-all duration-300"
                         referrerPolicy="no-referrer"
                       />
@@ -843,6 +920,8 @@ export default function App() {
                           <img
                             src={img}
                             alt={`صورة مصغرة ${idx + 1}`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
                             referrerPolicy="no-referrer"
                           />
@@ -867,7 +946,7 @@ export default function App() {
 
                     {/* قسم الحل المقترح */}
                     <div className="space-y-3 p-6 bg-white border border-[#F2EEE9] rounded-2xl">
-                      <h4 className="text-xs font-bold text-[#8B8B7A] uppercase tracking-wider flex items-center gap-2">
+                      <h4 className="text-xs font-bold text-[#6B6B5E] uppercase tracking-wider flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#2D2D2D]"></span>
                         <span>2. الحلول المقترحة واللمسات الجمالية</span>
                       </h4>
@@ -880,7 +959,7 @@ export default function App() {
 
                   {/* دعوة للإجراء الخارجي في ذيل تفاصيل المودال */}
                   <div className="pt-6 border-t border-[#F2EEE9] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <p className="text-[10px] text-[#8B8B7A] leading-normal font-light">
+                    <p className="text-xs text-[#6B6B5E] leading-normal font-light">
                       * للاطلاع على كافة النماذج السلوكية التفاعلية ومخططات خرائط تدفق المستخدم، يرجى التوجه لدراسة الحالة المفصلة على منصة Behance.
                     </p>
                     
@@ -897,7 +976,7 @@ export default function App() {
                       </a>
                     ) : (
                       <span
-                        className="px-6 py-3 bg-[#F5F2EE] text-[#8B8B7A] font-medium text-xs rounded-xl inline-flex items-center justify-center gap-2 shadow-sm cursor-default whitespace-nowrap"
+                        className="px-6 py-3 bg-[#F5F2EE] text-[#6B6B5E] font-medium text-xs rounded-xl inline-flex items-center justify-center gap-2 shadow-sm cursor-default whitespace-nowrap"
                         id="behance-pending-label"
                       >
                         <Clock size={14} />

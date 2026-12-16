@@ -1,5 +1,41 @@
-@import url('https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/index.css');
 @import "tailwindcss";
+
+/* خط ثمانية — مستضاف محلياً بدلاً من الاعتماد على CDN خارجي */
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("./assets/fonts/thmanyah-serif-text-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("./assets/fonts/thmanyah-serif-text-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("./assets/fonts/thmanyah-serif-text-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("./assets/fonts/thmanyah-serif-text-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("./assets/fonts/thmanyah-serif-text-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   --font-sans: "Thmanyah Serif Text", system-ui, -apple-system, serif;
