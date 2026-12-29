@@ -130,5 +130,9 @@ export const contactInfo = {
     link: "https://wa.me/201014411936",
     label: "+201014411936"
   },
+  facebook: {
+    url: "https://www.facebook.com/ahmedbadranz",
+    label: "@ahmedbadranz"
+  },
   email: "ahmedalibadran6@gmail.com",
 };
